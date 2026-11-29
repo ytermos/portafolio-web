@@ -20,6 +20,10 @@ function selectCategory(id: string) {
   activeCategory.value = id
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
+
+function scrollToSection(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -38,7 +42,7 @@ function selectCategory(id: string) {
         <span class="w-16" aria-hidden="true"></span>
       </div>
 
-      <nav class="max-w-7xl mx-auto px-6 pb-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <nav class="max-w-xs sm:max-w-7xl mx-auto px-6 pb-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
         <button
           v-for="cat in categories"
           :key="cat.id"
@@ -51,14 +55,17 @@ function selectCategory(id: string) {
               : 'text-stone-500 border-transparent hover:text-stone-300'
           "
         >
-          {{ cat.label }}
+          {{ cat.label }} 
         </button>
       </nav>
     </header>
 
     <div class="max-w-7xl mx-auto px-6 pt-16 space-y-24">
       <!-- 1. DIGITAL -->
-      <section v-if="activeCategory === 'all' || activeCategory === 'digital'">
+      <section id="section-digital"
+        v-if="activeCategory === 'all' || activeCategory === 'digital'"
+        class="scroll-mt-36">
+
         <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
           DIGITAL ILLUSTRATION
         </h2>
@@ -76,6 +83,13 @@ function selectCategory(id: string) {
             />
           </div>
         </div>
+        <button
+            type="button"
+            @click="scrollToSection('section-digital')"
+            class="text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
+          >
+            ↑ BACK TO DIGITAL
+          </button>
       </section>
 
       <!-- 2. TRADITIONAL -->
