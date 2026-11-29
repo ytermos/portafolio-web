@@ -123,13 +123,14 @@ let sectionsObserver: IntersectionObserver | null = null
                 
                 <CarouselContent>
                     <CarouselItem v-for="item in digitalCarousel" :key="item.id">
-                        <div class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer">
+                        <RouterLink
+                        to="/gallery" class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer">
                             <img
                             :src="`/images/gallery/${item.category}/${item.image}`"
                             :alt="item.title"
                             class="max-h-full max-w-full object-contain"
                             />
-                        </div>
+                        </RouterLink>
                     </CarouselItem>
                 </CarouselContent>
                     <CarouselPrevious class="border-none bg-transparent shadow-none text-stone-300 hover:text-stone-100 hover:bg-transparent cursor-pointer">
@@ -146,12 +147,12 @@ let sectionsObserver: IntersectionObserver | null = null
                     DIGITAL ILLUSTRATION
                     </h2>
                     
-                    <button
-                    type="button"
+                    <RouterLink
+                    to="/gallery"
                     class="mt-2 text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
                     >
                     Go to gallery
-                    </button>
+                    </RouterLink>
                 </div>
             
         </section>
@@ -172,13 +173,14 @@ let sectionsObserver: IntersectionObserver | null = null
             <Carousel :opts="{ loop: true, duration: 45 }" :plugins="[autoplayTraditional]" class="w-full">
                 <CarouselContent>
                 <CarouselItem v-for="item in traditionalCarousel" :key="item.id">
-                    <div class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer"> 
+                    <RouterLink
+                        to="/gallery" class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer"> 
                         <img
                         :src="`/images/gallery/${item.category}/${item.image}`"
                         :alt="item.title"
                         class="max-h-full max-w-full object-contain"
                         />
-                    </div>
+                    </RouterLink>
                 </CarouselItem>
                 </CarouselContent>
                     <CarouselPrevious class="border-none bg-transparent shadow-none text-stone-300 hover:text-stone-100 hover:bg-transparent cursor-pointer">
@@ -194,12 +196,12 @@ let sectionsObserver: IntersectionObserver | null = null
                 :class="{ 'is-active': traditionalVisible }">
                 TRADITIONAL ILLUSTRATION
                 </h2>
-                <button
-                type="button"
+                <RouterLink
+                to="/gallery"
                 class="mt-2 text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
                 >
                 Go to gallery
-                </button>
+                </RouterLink>
             </div>
         </section>
 
@@ -219,13 +221,14 @@ let sectionsObserver: IntersectionObserver | null = null
             <Carousel :opts="{ loop: true, duration: 45 }" :plugins="[autoplayDesign]" class="w-full">
                 <CarouselContent>
                     <CarouselItem v-for="item in designCarousel" :key="item.id">
-                        <div class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer">
+                        <RouterLink
+                        to="/gallery" class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer">
                             <img
                             :src="`/images/gallery/${item.category}/${item.image}`"
                             :alt="item.title"
                             class="max-h-full max-w-full object-contain"
                             />
-                        </div>
+                        </RouterLink>
                     </CarouselItem>
                 </CarouselContent>
                     <CarouselPrevious class="border-none bg-transparent shadow-none text-stone-300 hover:text-stone-100 hover:bg-transparent cursor-pointer">
@@ -241,12 +244,12 @@ let sectionsObserver: IntersectionObserver | null = null
                 :class="{ 'is-active': designVisible }">
                 DESIGN
                 </h2>
-                <button
-                type="button"
+                <RouterLink
+                to="/gallery"
                 class="mt-2 text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
                 >
                 Go to gallery
-                </button>
+                </RouterLink>
             </div>
         </section>
     
@@ -266,7 +269,8 @@ let sectionsObserver: IntersectionObserver | null = null
                 <Carousel :opts="{ loop: true, duration: 45 }" :plugins="[autoplayVideos]" class="w-full">
                     <CarouselContent>
                         <CarouselItem v-for="item in videos" :key="item.id">
-                            <div class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer">
+                            <RouterLink
+                            to="/gallery" class="h-[340px] sm:h-[460px] md:h-[540px] flex items-center justify-center cursor-pointer">
                                 <video
                                 :src="`/videos/${item.video}`"
                                 autoplay
@@ -275,7 +279,7 @@ let sectionsObserver: IntersectionObserver | null = null
                                 playsinline
                                 class="max-h-full max-w-full object-contain pointer-events-none"
                                 />
-                            </div>
+                            </RouterLink>
                         </CarouselItem>
                     </CarouselContent>
                         <CarouselPrevious class="border-none bg-transparent shadow-none text-stone-300 hover:text-stone-100 hover:bg-transparent cursor-pointer">
@@ -291,12 +295,12 @@ let sectionsObserver: IntersectionObserver | null = null
                 :class="{ 'is-active': videosVisible }">
                 3D & 2D ANIMATION
                 </h2>
-                <button
-                type="button"
+                <RouterLink
+                to="/gallery"
                 class="mt-2 text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
                 >
                 Go to gallery
-                </button>
+                </RouterLink>
             </div>
         </section>
     </div>
