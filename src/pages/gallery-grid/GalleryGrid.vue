@@ -83,6 +83,7 @@ function scrollToSection(id: string) {
             />
           </div>
         </div>
+        <div class="mt-10 flex justify-center"> 
         <button
             type="button"
             @click="scrollToSection('section-digital')"
@@ -90,10 +91,15 @@ function scrollToSection(id: string) {
           >
             ↑ BACK TO DIGITAL
           </button>
+          </div>
       </section>
 
       <!-- 2. TRADITIONAL -->
-      <section v-if="activeCategory === 'all' || activeCategory === 'traditional'">
+      <section
+  id="section-traditional"
+  v-if="activeCategory === 'all' || activeCategory === 'traditional'"
+  class="scroll-mt-36"
+>
         <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
           TRADITIONAL ILLUSTRATION
         </h2>
@@ -111,10 +117,23 @@ function scrollToSection(id: string) {
             />
           </div>
         </div>
+        <div class="mt-10 flex justify-center">
+    <button
+      type="button"
+      @click="scrollToSection('section-traditional')"
+      class="text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
+    >
+      ↑ BACK TO TRADITIONAL
+    </button>
+  </div>
       </section>
 
       <!-- 3. DESIGN -->
-      <section v-if="activeCategory === 'all' || activeCategory === 'design'">
+      <section
+  id="section-design"
+  v-if="activeCategory === 'all' || activeCategory === 'design'"
+  class="scroll-mt-36"
+>
         <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
           DESIGN
         </h2>
@@ -132,10 +151,23 @@ function scrollToSection(id: string) {
             />
           </div>
         </div>
+        <div class="mt-10 flex justify-center">
+    <button
+      type="button"
+      @click="scrollToSection('section-design')"
+      class="text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
+    >
+      ↑ BACK TO DESIGN
+    </button>
+  </div>
       </section>
 
       <!-- 4. ANIMATION / VIDEOS -->
-      <section v-if="activeCategory === 'all' || activeCategory === 'videos'">
+      <section
+        id="section-videos"
+        v-if="activeCategory === 'all' || activeCategory === 'videos'"
+        class="scroll-mt-36"
+        >
         <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
           3D & 2D ANIMATION
         </h2>
@@ -155,6 +187,15 @@ function scrollToSection(id: string) {
             />
           </div>
         </div>
+        <div class="mt-10 flex justify-center">
+    <button
+      type="button"
+      @click="scrollToSection('section-videos')"
+      class="text-xs tracking-[0.25em] pl-[0.25em] text-stone-400 hover:text-stone-100 transition-colors cursor-pointer"
+    >
+      ↑ BACK TO ANIMATION
+    </button>
+  </div>
       </section>
     </div>
   </main>
