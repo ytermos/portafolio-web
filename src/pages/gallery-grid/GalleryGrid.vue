@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
 import { artworks, videos } from './data'
 
@@ -17,16 +17,47 @@ const categories = [
   { id: 'videos', label: 'ANIMATION' },
 ]
 
+
+const navRef = ref<HTMLElement | null>(null)
+
+const pillStyle = ref({
+  left: '0px',
+  top: '0px',
+  width: '0px',
+  height: '0px',
+})
+
+const cambioDeSeccion = ref(false)
+
+function movePill(id: string) {
+  if (!navRef.value) return
+  const menubutton = navRef.value.querySelector(`[data-id="${id}"]`) as HTMLElement | null
+  if (!menubutton) return
+
+  pillStyle.value = {
+    left: `${menubutton.offsetLeft}px`,
+    top: `${menubutton.offsetTop}px`,
+    width: `${menubutton.offsetWidth}px`,
+    height: `${menubutton.offsetHeight}px`,
+  }
+}
+
 function selectCategory(id: string) {
+    cambioDeSeccion.value = true
   activeCategory.value = id
+  movePill(id)
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
+
+onMounted(() => {
+  movePill(activeCategory.value)
+})
 
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 }
 
-// 1. Juntamos fotos y vídeos en una sola lista
+
 const allMedia: { type: string; src: string; title: string }[] = []
 
 for (const item of artworks) {
@@ -45,7 +76,7 @@ for (const item of videos) {
   })
 }
 
-// 2. Estado del visor (null = cerrado)
+
 const currentMedia = ref<{ type: string; src: string; title: string } | null>(null)
 let currentIndex = 0
 
@@ -79,7 +110,7 @@ function prevMedia() {
 
 <template>
   <main class="min-h-screen bg-stone-900 text-stone-100 pb-24">
-    <header class="sticky top-0 z-20 bg-stone-900/90 backdrop-blur-md border-b border-stone-800">
+    <header class="sticky top-0 z-20 bg-stone-900/90 backdrop-blur-md">
       <div class="max-w-7xl mx-auto px-6 pt-5 pb-3 flex items-center justify-between">
         <RouterLink
           to="/"
@@ -87,38 +118,68 @@ function prevMedia() {
         >
           ← HOME
         </RouterLink>
-        <h1 class="font-titulo text-sm sm:text-base tracking-[0.4em] pl-[0.4em] text-stone-200">
-          GALLERY
-        </h1>
+        <h1 class="luz-titulo font-titulo text-lg sm:text-2xl tracking-[0.45em] pl-[0.45em] text-white">
+  GALLERY
+</h1>
         <span class="w-16" aria-hidden="true"></span>
       </div>
 
-      <nav class="max-w-xs sm:max-w-7xl mx-auto px-6 pb-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <nav
+        ref="navRef"
+        class="relative w-fit max-w-xs sm:max-w-none mx-auto px-2 pb-4 flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-2"
+      >
+        
+        <span
+          v-if="pillStyle"
+          aria-hidden="true"
+          :style="pillStyle"
+          class="pointer-events-none absolute z-20 rounded-full border border-white/40 bg-white/[0.03] shadow-[inset_0_0_12px_rgba(255,255,255,0.35)] transition-all duration-500 ease-out"
+        ></span>
+
         <button
           v-for="cat in categories"
           :key="cat.id"
+          :data-id="cat.id"
           type="button"
           @click="selectCategory(cat.id)"
-          class="text-xs tracking-[0.25em] pl-[0.25em] pb-1 border-b transition-colors cursor-pointer"
-          :class="
-            activeCategory === cat.id
-              ? 'text-stone-100 border-stone-100'
-              : 'text-stone-500 border-transparent hover:text-stone-300'
-          "
+          class="relative z-10 px-3.5 py-1.5 text-xs tracking-[0.25em] cursor-pointer group"
         >
-          {{ cat.label }}
+          <span
+            class="inline-block pl-[0.25em] transition-all duration-500"
+            :class="
+              activeCategory === cat.id
+                ? 'text-white scale-[1.15] drop-shadow-[0_0_8px_rgba(255,255,255,0.7)]'
+                : 'text-stone-500 scale-100 group-hover:text-stone-300'
+            "
+          >
+            {{ cat.label }}
+          </span>
         </button>
+
+        
+        <div
+          aria-hidden="true"
+          class="linea-luz pointer-events-none absolute left-0 right-0 bottom-0 h-px bg-white/75"
+        >
+          <div class="absolute top-full left-0 right-0 h-8 overflow-hidden">
+            <div
+              class="h-5 -mt-1 w-full bg-gradient-to-b from-white/40 via-white/15 to-transparent blur-sm"
+            ></div>
+          </div>
+        </div>
       </nav>
     </header>
 
-    <div class="max-w-7xl mx-auto px-6 pt-16 space-y-24">
-      <!-- 1. DIGITAL -->
+    <div class="max-w-7xl mx-auto px-6 pt-16 flex flex-col gap-24">
+      
       <section
         id="section-digital"
-        v-if="activeCategory === 'all' || activeCategory === 'digital'"
+        v-show="activeCategory === 'all' || activeCategory === 'digital'"
         class="scroll-mt-36"
       >
-        <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
+        <h2 class="luz-seccion font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-100 mb-8"
+        :class="{ 'sin-espera': cambioDeSeccion }"
+        >
           DIGITAL ILLUSTRATION
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -147,13 +208,15 @@ function prevMedia() {
         </div>
       </section>
 
-      <!-- 2. TRADITIONAL -->
+      
       <section
         id="section-traditional"
-        v-if="activeCategory === 'all' || activeCategory === 'traditional'"
+        v-show="activeCategory === 'all' || activeCategory === 'traditional'"
         class="scroll-mt-36"
       >
-        <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
+        <h2 class="luz-seccion font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-100 mb-8"
+        :class="{ 'sin-espera': cambioDeSeccion }"
+        >
           TRADITIONAL ILLUSTRATION
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -182,13 +245,15 @@ function prevMedia() {
         </div>
       </section>
 
-      <!-- 3. DESIGN -->
+      
       <section
         id="section-design"
-        v-if="activeCategory === 'all' || activeCategory === 'design'"
+        v-show="activeCategory === 'all' || activeCategory === 'design'"
         class="scroll-mt-36"
       >
-        <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
+        <h2 class="luz-seccion font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-100 mb-8"
+        :class="{ 'sin-espera': cambioDeSeccion }"
+        >
           DESIGN
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -217,13 +282,15 @@ function prevMedia() {
         </div>
       </section>
 
-      <!-- 4. ANIMATION / VIDEOS -->
+      
       <section
         id="section-videos"
-        v-if="activeCategory === 'all' || activeCategory === 'videos'"
+        v-show="activeCategory === 'all' || activeCategory === 'videos'"
         class="scroll-mt-36"
       >
-        <h2 class="font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-300 mb-8">
+        <h2 class="luz-seccion font-titulo text-sm sm:text-base tracking-[0.35em] text-stone-100 mb-8"
+        :class="{ 'sin-espera': cambioDeSeccion }"
+        >
           3D & 2D ANIMATION
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -255,7 +322,7 @@ function prevMedia() {
       </section>
     </div>
 
-    <!-- VISOR / LIGHTBOX -->
+    
     <div
       v-if="currentMedia"
       @click="closeLightbox"
@@ -309,3 +376,86 @@ function prevMedia() {
     </div>
   </main>
 </template>
+
+<style scoped>
+/* 1. GALLERY: dos parpadeos intermedios y se queda encendida (0s -> 1.2s) */
+@keyframes encender-luz {
+  0% {
+    opacity: 0.15;
+    text-shadow: none;
+  }
+  22% {
+    opacity: 0.95;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.85);
+  }
+  32% {
+    opacity: 0.2;
+    text-shadow: none;
+  }
+  52% {
+    opacity: 1;
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.95);
+  }
+  62% {
+    opacity: 0.35;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.3);
+  }
+  78% {
+    opacity: 1;
+    text-shadow: 0 0 26px rgba(255, 255, 255, 1);
+  }
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.9),
+      0 0 26px rgba(255, 255, 255, 0.55);
+  }
+}
+
+.luz-titulo {
+  animation: encender-luz 1.2s linear forwards;
+}
+
+/* 2. LÍNEA DEL MENÚ: nace desde el centro cuando acaba GALLERY (1.2s -> 2.3s) */
+@keyframes abrir-linea {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.linea-luz {
+  transform-origin: center;
+  animation: abrir-linea 1.1s ease-out 1.2s both;
+}
+
+/* 3. TÍTULOS DE SECCIÓN: siempre visibles, pasan lento de gris apagado a blanco con luz (2.3s -> 3.9s) */
+@keyframes encender-seccion {
+  0% {
+    color: #a8a29e;
+    text-shadow:
+      0 0 0 rgba(255, 255, 255, 0),
+      0 0 0 rgba(255, 255, 255, 0),
+      0 0 0 rgba(255, 255, 255, 0);
+  }
+  100% {
+    color: #ffffff;
+    text-shadow:
+      0 0 1px rgba(255, 255, 255, 0.9),
+      0 0 12px rgba(255, 255, 255, 0.65),
+      0 0 24px rgba(255, 255, 255, 0.35);
+  }
+}
+
+.luz-seccion {
+  animation: encender-seccion 0.8s ease-out 2.3s both;
+}
+
+.luz-seccion.sin-espera {
+  animation-delay: 0.15s;
+}
+</style>
