@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
 import { artworks, videos } from './data'
 
@@ -49,8 +49,28 @@ function selectCategory(id: string) {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
+function onWindowResize() {
+  requestAnimationFrame(() => {
+    movePill(activeCategory.value)
+  })
+}
+
+function onKeyDown(event: KeyboardEvent) {
+  if (!currentMedia.value) return
+  if (event.key === 'Escape') closeLightbox()
+  if (event.key === 'ArrowRight') nextMedia()
+  if (event.key === 'ArrowLeft') prevMedia()
+}
+
 onMounted(() => {
   movePill(activeCategory.value)
+  window.addEventListener('resize', onWindowResize)
+  window.addEventListener('keydown', onKeyDown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', onWindowResize)
+  window.removeEventListener('keydown', onKeyDown)
 })
 
 function scrollToSection(id: string) {
@@ -111,7 +131,7 @@ function prevMedia() {
 <template>
   <main class="min-h-screen bg-stone-900 text-stone-100 pb-24">
     <header class="sticky top-0 z-20 bg-stone-900/90 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-6 pt-5 pb-3 flex items-center justify-between">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-5 pb-2.5 sm:pb-3 flex items-center justify-between">
         <RouterLink
           to="/"
           class="text-xs tracking-[0.25em] text-stone-400 hover:text-stone-100 transition-colors"
@@ -119,14 +139,14 @@ function prevMedia() {
           ← HOME
         </RouterLink>
         <h1 class="luz-titulo font-titulo text-lg sm:text-2xl tracking-[0.45em] pl-[0.45em] text-white">
-  GALLERY
-</h1>
+          GALLERY
+        </h1>
         <span class="w-16" aria-hidden="true"></span>
       </div>
 
       <nav
         ref="navRef"
-        class="relative w-fit max-w-xs sm:max-w-none mx-auto px-2 pb-4 flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-3 gap-y-2"
+        class="relative w-fit max-w-[92vw] sm:max-w-none mx-auto px-2 pb-3 sm:pb-4 flex flex-wrap items-center justify-center gap-x-1 sm:gap-x-3 gap-y-1.5 sm:gap-y-2"
       >
         
         <span
@@ -142,10 +162,10 @@ function prevMedia() {
           :data-id="cat.id"
           type="button"
           @click="selectCategory(cat.id)"
-          class="relative z-10 px-3.5 py-1.5 text-xs tracking-[0.25em] cursor-pointer group"
+          class="relative z-10 px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[10px] sm:text-xs tracking-[0.18em] sm:tracking-[0.25em] cursor-pointer group"
         >
           <span
-            class="inline-block pl-[0.25em] transition-all duration-500"
+            class="inline-block pl-[0.18em] sm:pl-[0.25em] transition-[transform,scale,color,filter] duration-500"
             :class="
               activeCategory === cat.id
                 ? 'text-white scale-[1.15] drop-shadow-[0_0_8px_rgba(255,255,255,0.7)]'
@@ -322,7 +342,7 @@ function prevMedia() {
       </section>
     </div>
 
-    
+    <Transition name="visor"> 
     <div
       v-if="currentMedia"
       @click="closeLightbox"
@@ -365,6 +385,13 @@ function prevMedia() {
         class="max-h-[85vh] max-w-[82vw] object-contain"
       />
 
+      <p
+          @click.stop
+          class="absolute bottom-5 left-1/2 -translate-x-1/2 text-[11px] sm:text-xs tracking-[0.25em] text-stone-400 text-center whitespace-nowrap"
+        >
+          {{ currentMedia.title }}
+        </p>
+
       <button
         type="button"
         @click.stop="nextMedia"
@@ -374,6 +401,7 @@ function prevMedia() {
         <ChevronRight class="w-8 h-8 sm:w-10 sm:h-10" />
       </button>
     </div>
+    </Transition>
   </main>
 </template>
 
@@ -457,5 +485,15 @@ function prevMedia() {
 
 .luz-seccion.sin-espera {
   animation-delay: 0.15s;
+}
+
+.visor-enter-active,
+.visor-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.visor-enter-from,
+.visor-leave-to {
+  opacity: 0;
 }
 </style>
