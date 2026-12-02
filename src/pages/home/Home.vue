@@ -63,7 +63,7 @@ const menuItems = [
         </div>
       </section>
 
-      <section id="about" class="min-h-screen pt-30">
+      <section id="about" class="min-h-screen ">
         <About/>
       </section>
   </div>
