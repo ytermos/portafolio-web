@@ -406,7 +406,7 @@ function prevMedia() {
 </template>
 
 <style scoped>
-/* 1. GALLERY: dos parpadeos intermedios y se queda encendida (0s -> 1.2s) */
+
 @keyframes encender-luz {
   0% {
     opacity: 0.15;
@@ -444,7 +444,7 @@ function prevMedia() {
   animation: encender-luz 1.2s linear forwards;
 }
 
-/* 2. LÍNEA DEL MENÚ: nace desde el centro cuando acaba GALLERY (1.2s -> 2.3s) */
+
 @keyframes abrir-linea {
   0% {
     opacity: 0;
@@ -461,7 +461,7 @@ function prevMedia() {
   animation: abrir-linea 1.1s ease-out 1.2s both;
 }
 
-/* 3. TÍTULOS DE SECCIÓN: siempre visibles, pasan lento de gris apagado a blanco con luz (2.3s -> 3.9s) */
+
 @keyframes encender-seccion {
   0% {
     color: #a8a29e;

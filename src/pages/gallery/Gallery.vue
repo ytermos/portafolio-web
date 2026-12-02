@@ -9,7 +9,7 @@ import { artworks, videos } from '@/pages/gallery-grid/data'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { ref, onMounted, onUnmounted } from 'vue'
 
-// Filtramos solo las de categoría "digital" y cogemos las 5 primeras para el carrusel
+
 const digitalCarousel = artworks
   .filter((item) => item.category === 'digital')
   .slice(0, 5)

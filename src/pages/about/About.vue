@@ -5,13 +5,13 @@ import { Icon } from '@iconify/vue'
 const aboutSectionRef = ref<HTMLElement | null>(null)
 const isVisible = ref(false)
 
-// --- FORMULARIO DE CONTACTO (simulación) ---
+
 const senderName = ref('')
 const senderEmail = ref('')
 const messageContent = ref('')
 const formSubmitted = ref(false)
 
-// --- CONTENIDO DE ABOUT ---
+
 const portraitImage = '/images/gallery/traditional/paint-selfpotrait.jpg'
 
 const disciplines = [
@@ -46,7 +46,7 @@ const backgroundItems = [
     detail: 'Illustration, animation and digital design',
   },
 ]
-// --------------------------
+
 
 let sectionObserver: IntersectionObserver | null = null
 
@@ -91,13 +91,13 @@ onUnmounted(() => {
     :class="{ activo: isVisible }"
     class="about-fondo relative min-h-screen text-stone-900 pb-16 px-6 overflow-hidden"
   >
-    <!-- LÍNEA VERTICAL CONTINUANDO DESDE GALLERY HASTA ANTES DE ABOUT -->
+    
     <div class="w-full h-40 sm:h-52 flex justify-center mb-8 pointer-events-none">
       <div class="linea-vertical-about w-[3px] h-full"></div>
     </div>
 
     <div class="max-w-5xl mx-auto flex flex-col gap-20 sm:gap-24">
-      <!-- ENCABEZADO INVERTIDO -->
+      
       <header class="flex flex-col items-center">
         <h2
           class="sombra-titulo font-titulo text-lg sm:text-2xl tracking-[0.45em] pl-[0.45em] pb-4"
@@ -119,9 +119,9 @@ onUnmounted(() => {
         </div>
       </header>
 
-      <!-- BLOQUE 1: BIO + AUTORRETRATO -->
+      
       <div class="bloque-entrada bloque-1 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
-        <!-- Texto a la izquierda (el retrato mira hacia aquí) -->
+        
         <div class="md:col-span-7 order-2 md:order-1 flex flex-col gap-5 text-stone-900/90">
           <p class="text-xs tracking-[0.3em] text-stone-800/80 uppercase">
             YAGO TERRER · PORTFOLIO
@@ -159,7 +159,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- BLOQUE 2: DISCIPLINAS Y HERRAMIENTAS -->
+      
       <div
         class="bloque-entrada bloque-2 grid grid-cols-1 sm:grid-cols-2 gap-12 pt-12 border-t border-stone-900/20"
       >
@@ -196,7 +196,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- BLOQUE 3: FORMACIÓN Y EXPERIENCIA -->
+      
       <div class="bloque-entrada bloque-3 pt-12 border-t border-stone-900/20">
         <h3 class="sombra-seccion font-titulo text-xs sm:text-sm tracking-[0.35em] text-stone-900 mb-6">
           EDUCATION & EXPERIENCE
@@ -223,7 +223,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- BLOQUE 4: CONTACTO Y CIERRE -->
+      
       <footer class="bloque-entrada bloque-4 pt-12 border-t border-stone-900/20 flex flex-col gap-10">
         <div class="w-full max-w-xl mx-auto flex flex-col items-center gap-6">
           <h3 class="sombra-seccion font-titulo text-xs sm:text-sm tracking-[0.35em] text-stone-900">
@@ -273,7 +273,7 @@ onUnmounted(() => {
             </div>
           </form>
 
-          <!-- ICONOS DE REDES SOCIALES (ICONIFY) -->
+          
           <div class="flex flex-wrap items-center justify-center gap-5 pt-3">
             <a
               aria-label="Instagram"
@@ -323,7 +323,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-/* Degradado naranja muy claro, sacado del halo más luminoso de la portada */
+
 .about-fondo {
   background: linear-gradient(
     to bottom,
@@ -334,7 +334,7 @@ onUnmounted(() => {
   );
 }
 
-/* Línea vertical: baja al entrar y se recoge hacia arriba al salir */
+
 .linea-vertical-about {
   background: linear-gradient(
     to bottom,
@@ -352,7 +352,7 @@ onUnmounted(() => {
   transition: transform 0.85s cubic-bezier(0.3, 0.5, 0.25, 1);
 }
 
-/* Estado inicial antes de llegar con el scroll */
+
 .sombra-titulo {
   opacity: 0;
   color: transparent;
@@ -370,7 +370,7 @@ onUnmounted(() => {
   transform-origin: center;
 }
 
-/* Título ABOUT: entra en sombra negra densa y se materializa fino, sin saltos */
+
 @keyframes materializar-about {
   0% {
     opacity: 0;
@@ -405,7 +405,7 @@ onUnmounted(() => {
   animation: materializar-about 1.45s ease-out 0.65s forwards;
 }
 
-/* Línea horizontal debajo de ABOUT abriéndose desde el centro */
+
 @keyframes abrir-linea-oscura {
   0% {
     opacity: 0;
@@ -421,7 +421,7 @@ onUnmounted(() => {
   animation: abrir-linea-oscura 0.9s ease-out 1.55s forwards;
 }
 
-/* Entrada escalonada de los bloques */
+
 @keyframes subir-bloque {
   0% {
     opacity: 0;
@@ -442,7 +442,7 @@ onUnmounted(() => {
 .activo .bloque-3 { animation-delay: 2.15s; }
 .activo .bloque-4 { animation-delay: 2.35s; }
 
-/* Sombra sutil en los subtítulos de sección */
+
 .sombra-seccion {
   text-shadow:
     0 1px 1px rgba(28, 25, 23, 0.18),
